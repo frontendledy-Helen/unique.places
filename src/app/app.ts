@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { Place } from './places/place';
+import { PlaceCard } from './place-card/place-card';
 
 @Component({
-  imports: [],
+  imports: [PlaceCard],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -11,7 +12,7 @@ export class App {
   linkTg = 'https://t.me/Imaginatiolen';
   linkPs = 'https://ru.pinterest.com/';
 
-  public places: Place[] = [
+  places = signal<Place[]>([
     {
       name: 'Aegean Hideaway',
       category: 'hotel',
@@ -768,30 +769,67 @@ export class App {
       longitude: 4.4777,
       isPublished: true,
     },
+  ]);
+
+  filters: { value: string; label: string }[] = [
+    { value: '', label: 'Все' },
+    { value: 'hotel', label: 'Отели' },
+    { value: 'restaurant', label: 'Рестораны' },
+    { value: 'entertainment', label: 'Развлечения' },
+    { value: 'nature', label: 'Природа' },
+    { value: 'culture', label: 'Культура' },
+    { value: 'architecture', label: 'Архитектура' },
+    { value: 'spa', label: 'СПА и релакс' },
   ];
 
-  openedPlaceNames: string[] = []; //сюда сохраним все открытые карточки
+  openedPlaceNames = signal<string[]>([]); //сюда сохраним все открытые карточки
 
   isPlaceOpened(name: string): boolean {
-    return this.openedPlaceNames.includes(name); //проверка открыта ли карточка (false или true)
+    return this.openedPlaceNames()?.includes(name); //проверка открыта ли карточка (false или true)
   }
 
   togglePlace(name: string): void {
     // this.openedPlaceName = this.openedPlaceName === name ? null : name;
-    if (this.isPlaceOpened(name)) { //если метод вернул true
-      this.openedPlaceNames = this.openedPlaceNames.filter((item) => item !== name); //будет новый массив из элементов не равных имени, которое пришло в togglePlace
-    } else { //если метод this.isPlaceOpened(name) вернул false
-      this.openedPlaceNames = [...this.openedPlaceNames, name]; //d массив openedPlaceNames добавилось новое имя открытой карточки
+    if (this.isPlaceOpened(name)) {
+      //если метод вернул true
+      this.openedPlaceNames.set(this.openedPlaceNames().filter((item) => item !== name)); //будет новый массив из элементов не равных имени, которое пришло в togglePlace
+    } else {
+      //если метод this.isPlaceOpened(name) вернул false
+      this.openedPlaceNames.set([...this.openedPlaceNames(), name]); //d массив openedPlaceNames добавилось новое имя открытой карточки
     }
   }
 
-  categoryNames: Record<string, string> = {
-    hotel: 'Отель',
-    restaurant: 'Ресторан',
-    spa: 'СПА и релакс',
-    entertainment: 'Развлечения',
-    nature: 'Природа',
-    culture: 'Культура',
-    architecture: 'Архитектура',
-  };
+  selectedCategory = signal(''); //выбранная категория, начальное состояние
+
+  selectCategory(value: string): void {
+    this.selectedCategory.set(value);
+  }
+
+  //фильтрация по категориям
+  filteredPlaces = computed(() => {
+    const category = this.selectedCategory(); //нажатая кнопка фильтра
+
+    if (category === '') {
+      //все категории
+      return this.places();
+    }
+    //иначе остаются только карточки с той же category, что у нажатой кнопки.
+    return this.places().filter((place) => place.category === category);
+  });
+
+  favoriteNames = signal<string[]>([]);
+
+  activeFavoritesCount = computed(() => this.favoriteNames().length);
+
+  isFavorite(name: string): boolean {
+    return this.favoriteNames().includes(name);
+  }
+
+  toggleFavorite(name: string): void {
+    if (this.isFavorite(name)) {
+      this.favoriteNames.set(this.favoriteNames().filter((item) => item !== name));
+    } else {
+      this.favoriteNames.set([...this.favoriteNames(), name]);
+    }
+  }
 }

@@ -1,0 +1,69 @@
+<div class="places__item" [class.places__item--opened]="opened()">
+  <article class="card">
+    <div class="card__image">
+      <img src="{{ place().imageUrl }}" alt="Фото {{ place().name }}">
+      <div class="card__image_badges">
+        @if (place().badge !== null) {
+          <div class="card__image_badge">
+            <span>{{ place().badge }}</span>
+          </div>
+        }
+        <div class="card__image_favourites"
+             appTooltip="Добавить в избранное"
+             [class.card__image_favourites-save]="favorite()"
+             (click)="favoriteToggle.emit(place().name)"
+        >
+          <svg width="17" height="14" viewBox="0 0 16 14" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M8.02743 13.9988C7.95234 13.999 7.87796 13.9841 7.80854 13.955C7.73912 13.926 7.67603 13.8833 7.62286 13.8295L1.26401 7.37575C0.862541 6.9716 0.544098 6.49064 0.327126 5.96071C0.110154 5.43079 -0.00103263 4.86244 7.22684e-06 4.2886C7.22684e-06 2.25447 1.51772 0 4.26286 0C5.37715 0 6.49258 0.414016 7.30858 1.24089L7.99657 1.93787L8.67315 1.24785C9.4773 0.443198 10.5632 -0.00475983 11.6926 0.00231953C15.0926 0.00231953 16 3.11266 16 4.35123C16 5.46107 15.5863 6.56975 14.7589 7.41402L8.432 13.8307C8.37884 13.8845 8.31574 13.9271 8.24632 13.9562C8.1769 13.9853 8.10252 14.0001 8.02743 14V13.9988Z"
+              fill="white" />
+          </svg>
+        </div>
+
+      </div>
+    </div>
+    <div class="card__description">
+      <h2 class="card__title">{{ place().name }}</h2>
+      <h3 class="card__category">{{ categoryNames[place().category] }}</h3>
+      <div class="country">
+        <span class="city">{{ place().city }},</span>
+        <span class="country">{{ place().country }}</span>
+      </div>
+      <div class="rating_price">
+        <div class="rating">
+          <div class="icon-star">
+            <img src="images/icon-star.png" alt="Звезда">
+          </div>
+          <span>{{ place().rating.toFixed(1) }}</span>
+        </div>
+        <div class="price-level">
+          @if (place().priceLevel === 3) {
+            <img src="images/euro-three.png" alt="Знак евро">
+          } @else if (place().priceLevel === 2) {
+            <img src="images/euro-two.png" alt="Знак евро">
+          } @else {
+            <img src="images/euro-one.png" alt="Знак евро">
+          }
+        </div>
+      </div>
+      <div class="tags__list">
+        @for (tag of place().tags; track tag) {
+          <div class="tag__item">{{ tag }}</div>
+        }
+      </div>
+      <p class="card__text">
+        {{ opened() ? place().description : place().shortDescription }}
+      </p>
+
+      <button type="button" class="card__more" (click)="toggle()">
+        @if (opened()) {
+          Скрыть
+        } @else {
+          Подробнее
+        }
+      </button>
+
+    </div>
+  </article>
+</div>
+

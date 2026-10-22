@@ -4,6 +4,11 @@
       <div class="logo">
         <img src="images/logo.png" alt="Логотип">
       </div>
+      <div class="header__favorites">
+        <img src="images/hard.png" alt="Сердце">
+
+        <div class="header__favorites-account">{{ activeFavoritesCount() }}</div>
+      </div>
     </section>
   </div>
 </header>
@@ -34,58 +39,31 @@
 
   <section class="places">
     <div class="container places__container">
+      <ul class="places__filter">
+        @for (filter of filters; track filter.value) {
+          <li class="places__filter-items">
+            <button class="places__filter-button" type="button"
+                    [class.places__filter-button-active]="selectedCategory() === filter.value"
+                    (click)="selectCategory(filter.value)"
+            >
+              {{ filter.label }}
+            </button>
+          </li>
+        }
+
+      </ul>
+
       <div class="places__list">
-        @for (place of places; track place.name) {
 
-          <div class="places__item" [class.places__item--opened]="isPlaceOpened(place.name)">
-            <article class="card">
-              <div class="card__image">
-                <img src="{{ place.imageUrl }}" alt="Фото {{ place.name }}">
-              </div>
-              <div class="card__description">
-                <h2 class="card__title">{{ place.name }}</h2>
-                <h3 class="card__category">{{ categoryNames[place.category] }}</h3>
-                <div class="country">
-                  <span class="city">{{ place.city }},</span>
-                  <span class="country">{{ place.country }}</span>
-                </div>
-                <div class="rating_price">
-                  <div class="rating">
-                    <div class="icon-star">
-                      <img src="images/icon-star.png" alt="Звезда">
-                    </div>
-                    <span>{{ place.rating.toFixed(1) }}</span>
-                  </div>
-                  <div class="price-level">
-                    @if (place.priceLevel === 3) {
-                      <img src="images/euro-three.png" alt="Знак евро">
-                    } @else if (place.priceLevel === 2) {
-                      <img src="images/euro-two.png" alt="Знак евро">
-                    } @else {
-                      <img src="images/euro-one.png" alt="Знак евро">
-                    }
-                  </div>
-                </div>
-                <div class="tags__list">
-                  @for (tag of place.tags; track tag) {
-                    <div class="tag__item">{{ tag }}</div>
-                  }
-                </div>
-                <p class="card__text">
-                  {{ isPlaceOpened(place.name) ? place.description : place.shortDescription }}
-                </p>
+        @for (place of filteredPlaces(); track place.name) {
+          <place-card
+            [place]="place"
+            [opened]="isPlaceOpened(place.name)"
+            (toggle)="togglePlace($event)"
+            [favorite]="isFavorite(place.name)"
+            (favoriteToggle)="toggleFavorite($event)"
+          />
 
-                <button type="button" class="card__more" (click)="togglePlace(place.name)">
-                  @if( isPlaceOpened(place.name) ) {
-                    Скрыть
-                  } @else {
-                    Подробнее
-                  }
-                </button>
-
-              </div>
-            </article>
-          </div>
         }
       </div>
     </div>
@@ -94,19 +72,18 @@
 <footer class="footer">
   <div class="container footer__container">
 
-  <div class="footer__left">
-    <div class="logo">
-      <img src="images/logo.png" alt="Логотип">
+    <div class="footer__left">
+      <div class="logo">
+        <img src="images/logo.png" alt="Логотип">
+      </div>
+      <p class="footer__copyright">© 2026 unique.places</p>
     </div>
-    <p class="footer__copyright">© 2026 unique.places</p>
-  </div>
 
 
-
-  <div class="footer__links">
-    <a [href]="linkPs" class="pinterest">Pinterest</a>
-    <a [href]="linkTg" class="telegram">Telegram</a>
-  </div>
+    <div class="footer__links">
+      <a [href]="linkPs" class="pinterest">Pinterest</a>
+      <a [href]="linkTg" class="telegram">Telegram</a>
+    </div>
 
   </div>
 </footer>
