@@ -60,10 +60,18 @@
             [place]="place"
             [opened]="isPlaceOpened(place.name)"
             (toggle)="togglePlace($event)"
+            (open)="openModal($event)"
             [favorite]="isFavorite(place.name)"
             (favoriteToggle)="toggleFavorite($event)"
           />
+        }
 
+        @if (selectedCard) {
+          <app-modal
+            [place]="selectedCard"
+            (close)="closeModal()"
+
+          />
         }
       </div>
     </div>

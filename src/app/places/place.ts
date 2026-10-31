@@ -15,3 +15,13 @@ export type Place = {
   longitude: number;
   isPublished: boolean;
 };
+
+export type PlaceCategory = {
+  hotel: string,
+  restaurant: string,
+  spa: string,
+  entertainment: string,
+  nature: string,
+  culture: string,
+  architecture: string,
+}

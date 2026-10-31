@@ -1,14 +1,19 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { Place } from './places/place';
 import { PlaceCard } from './place-card/place-card';
+import { Modal } from './modal/modal';
+
 
 @Component({
-  imports: [PlaceCard],
+  imports: [PlaceCard, Modal],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
 export class App {
+  //сохраняем избранное по ключу (favourite-selected) в localStorage
+  private readonly favouriteStorageKey = 'favourite-selected';
+
   linkTg = 'https://t.me/Imaginatiolen';
   linkPs = 'https://ru.pinterest.com/';
 
@@ -817,9 +822,9 @@ export class App {
     return this.places().filter((place) => place.category === category);
   });
 
-  favoriteNames = signal<string[]>([]);
+  favoriteNames = signal<string[]>(this.readFavorites()); //храним все добавленные избранные
 
-  activeFavoritesCount = computed(() => this.favoriteNames().length);
+  activeFavoritesCount = computed(() => this.favoriteNames().length); //количество выбранных избранных
 
   isFavorite(name: string): boolean {
     return this.favoriteNames().includes(name);
@@ -832,4 +837,33 @@ export class App {
       this.favoriteNames.set([...this.favoriteNames(), name]);
     }
   }
+
+  constructor() {
+    //(signal)
+    effect(() => {
+      localStorage.setItem(this.favouriteStorageKey, JSON.stringify(this.favoriteNames())); //передали в localStorage по ключу сохраненному в this.favouriteStorageKey, объект, который перевели в строку
+    });
+  }
+
+  readFavorites(): string[] {
+    const saved = localStorage.getItem(this.favouriteStorageKey);
+    if (!saved) {
+      return [];
+    }
+
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : [];
+  }
+
+
+  selectedCard: Place | null = null;
+
+  openModal(place: Place): void {
+    this.selectedCard = place;
+  }
+
+  closeModal() {
+    this.selectedCard = null;
+  }
+
 }

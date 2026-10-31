@@ -1,0 +1,75 @@
+@use '../../styles/card-styles';
+
+.place-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 64px 24px;
+
+  &__close {
+    position: absolute;
+    top: 22px;
+    right: 18px;
+    border: none;
+    background: #FFFFFF;
+  }
+
+  .places__item {
+    border: none;
+    border-radius: 16px 0 16px 0;
+    transition: none;
+    overflow: auto;
+    box-shadow: none;
+    height: auto;
+    max-width: 588px;
+  }
+
+  .card__description {
+    padding: 24px 0 0 0;
+    border: none;
+  }
+
+  .card__text {
+    overflow: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .modal {
+    padding: 24px 16px;
+
+    &__close {
+      top: 8px;
+      right: 12px;
+      width: 12px;
+      height: 12px;
+    }
+
+    .places__item {
+      max-width: 240px;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .modal .card__text {
+    //font-size: 14px;
+  }
+
+}
+

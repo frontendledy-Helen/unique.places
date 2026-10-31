@@ -12,13 +12,17 @@ export class PlaceCard {
   place = input.required<Place>();
   opened = input(false);
   toggled = output<string>({ alias: 'toggle' });
+  open = output<Place>({ alias: 'open' });
 
   favorite = input(false);
   favoriteToggle = output<string>();
 
-
   toggle() {
     this.toggled.emit(this.place().name);
+  }
+
+  onClick() {
+    this.open.emit(this.place());
   }
 
   categoryNames: Record<string, string> = {
