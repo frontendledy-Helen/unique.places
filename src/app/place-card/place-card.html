@@ -9,7 +9,7 @@
           </div>
         }
         <div class="card__image_favourites"
-             appTooltip="Добавить в избранное"
+             [appTooltip]="favorite() ? 'Удалить из избранного' : 'Добавить в избранное'"
              [class.card__image_favourites-save]="favorite()"
              (click)="favoriteToggle.emit(place().name)"
         >
@@ -23,7 +23,7 @@
     </div>
     <div class="card__description">
       <h2 class="card__title">{{ place().name }}</h2>
-      <h3 class="card__category">{{ categoryNames[place().category] }}</h3>
+      <h3 class="card__category">{{ place().category | categoryName }}</h3>
       <div class="country">
         <span class="city">{{ place().city }},</span>
         <span class="country">{{ place().country }}</span>
@@ -33,16 +33,10 @@
           <div class="icon-star">
             <img src="images/icon-star.png" alt="Звезда">
           </div>
-          <span>{{ place().rating.toFixed(1) }}</span>
+          <span>{{ place().rating | rating }}</span>
         </div>
         <div class="price-level">
-          @if (place().priceLevel === 3) {
-            <img src="images/euro-three.png" alt="Знак евро">
-          } @else if (place().priceLevel === 2) {
-            <img src="images/euro-two.png" alt="Знак евро">
-          } @else {
-            <img src="images/euro-one.png" alt="Знак евро">
-          }
+          <img [src]="place().priceLevel | priceLevel" alt="Знак евро">
         </div>
       </div>
       <div class="tags__list">

@@ -25,6 +25,7 @@
     right: 18px;
     border: none;
     background: #FFFFFF;
+    cursor: pointer;
   }
 
   .places__item {
@@ -66,10 +67,4 @@
   }
 }
 
-@media screen and (max-width: 768px) {
-  .modal .card__text {
-    //font-size: 14px;
-  }
-
-}
 

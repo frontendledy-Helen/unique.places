@@ -1,15 +1,17 @@
 import { Component, input, output } from '@angular/core';
 import { TooltipDirective } from '../shared/ui/tooltip';
 import { Place } from '../places/place';
+import { CategoryNamePipe } from '../shared/category-name.pipe';
+import { PriceLevelPipe } from '../shared/price-level.pipe';
+import { RatingPipe } from '../shared/rating.pipe';
 
 @Component({
-  imports: [TooltipDirective],
+  imports: [TooltipDirective, CategoryNamePipe, PriceLevelPipe, RatingPipe],
   selector: 'app-modal',
   styleUrl: './modal.scss',
   templateUrl: './modal.html',
 })
 export class Modal {
-
   place = input.required<Place>();
   opened = input(false);
   favorite = input(false);
@@ -21,14 +23,4 @@ export class Modal {
   closeModal() {
     this.close.emit();
   }
-
-  categoryNames: Record<string, string> = {
-    hotel: 'Отель',
-    restaurant: 'Ресторан',
-    spa: 'СПА и релакс',
-    entertainment: 'Развлечения',
-    nature: 'Природа',
-    culture: 'Культура',
-    architecture: 'Архитектура',
-  };
 }

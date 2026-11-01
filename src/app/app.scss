@@ -85,23 +85,26 @@
 .places {
   background-image: url('../../public/images/bg_list.png');
   background-repeat: no-repeat;
-  //background-position: center center;
-  //background-size: cover;
   background-position: center top;
   background-size: 100% auto;
   min-height: 600px;
-}
 
-.places__container {
-  padding: 135px 20px 100px 20px;
-}
 
-.places__list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  &__container {
+    padding: 135px 20px 100px 20px;
+  }
 
-  align-items: start;
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  &__empty {
+    color: #222727;
+    font-size: 16px;
+  }
 }
 
 

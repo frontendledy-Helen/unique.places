@@ -1,9 +1,12 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { Place } from '../places/place';
 import { TooltipDirective } from '../shared/ui/tooltip';
+import { CategoryNamePipe } from '../shared/category-name.pipe';
+import { PriceLevelPipe } from '../shared/price-level.pipe';
+import { RatingPipe } from '../shared/rating.pipe';
 
 @Component({
-  imports: [TooltipDirective],
+  imports: [TooltipDirective, CategoryNamePipe, PriceLevelPipe, RatingPipe],
   selector: 'place-card',
   styleUrl: './place-card.scss',
   templateUrl: './place-card.html',
@@ -17,21 +20,7 @@ export class PlaceCard {
   favorite = input(false);
   favoriteToggle = output<string>();
 
-  toggle() {
-    this.toggled.emit(this.place().name);
-  }
-
   onClick() {
     this.open.emit(this.place());
   }
-
-  categoryNames: Record<string, string> = {
-    hotel: 'Отель',
-    restaurant: 'Ресторан',
-    spa: 'СПА и релакс',
-    entertainment: 'Развлечения',
-    nature: 'Природа',
-    culture: 'Культура',
-    architecture: 'Архитектура',
-  };
 }

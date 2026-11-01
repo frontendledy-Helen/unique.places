@@ -64,15 +64,13 @@
             [favorite]="isFavorite(place.name)"
             (favoriteToggle)="toggleFavorite($event)"
           />
+        } @empty {
+          <div class="places__empty">
+            <p>Ничего не найдено</p>
+          </div>
         }
 
-        @if (selectedCard) {
-          <app-modal
-            [place]="selectedCard"
-            (close)="closeModal()"
 
-          />
-        }
       </div>
     </div>
   </section>
@@ -96,4 +94,11 @@
   </div>
 </footer>
 
-
+@if (selectedCard) {
+  <app-modal
+    [place]="selectedCard"
+    (close)="closeModal()"
+    [favorite]="isFavorite(selectedCard.name)"
+    (favoriteToggle)="toggleFavorite($event)"
+  />
+}
