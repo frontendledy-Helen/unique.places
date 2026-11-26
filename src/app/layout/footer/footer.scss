@@ -1,0 +1,38 @@
+.footer {
+  padding: 30px 0;
+  background: #F4F0E9;
+
+  &__container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__right {
+    font-size: 14px;
+    color: #222727;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    font-size: 16px;
+    color: #BB863F;
+  }
+
+  &__links a {
+    text-decoration: none;
+    padding: 0 0 0.5px 0;
+    border-bottom: 2px solid #BB863F;
+  }
+}
+
+

@@ -1,9 +1,10 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { TooltipDirective } from '../shared/ui/tooltip';
 import { Place } from '../places/place';
 import { CategoryNamePipe } from '../shared/category-name.pipe';
 import { PriceLevelPipe } from '../shared/price-level.pipe';
 import { RatingPipe } from '../shared/rating.pipe';
+import { PlacesService } from '../places/places.service';
 
 @Component({
   imports: [TooltipDirective, CategoryNamePipe, PriceLevelPipe, RatingPipe],
@@ -12,6 +13,8 @@ import { RatingPipe } from '../shared/rating.pipe';
   templateUrl: './modal.html',
 })
 export class Modal {
+  placesService = inject(PlacesService)
+
   place = input.required<Place>();
   opened = input(false);
   favorite = input(false);

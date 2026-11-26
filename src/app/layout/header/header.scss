@@ -1,0 +1,33 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 22px 0;
+
+  &__favorites {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &-account {
+      position: absolute;
+      left: 52.5%;
+      top: 36.75%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #404141;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 10px;
+      font-style: normal;
+      font-weight: 300;
+      letter-spacing: 0;
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+  }
+}

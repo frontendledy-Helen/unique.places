@@ -1,0 +1,75 @@
+
+<main>
+  <section class="main">
+    <div class="container">
+      <div class="main__description">
+        <h1 class="main__title">
+          Места, которые стоит увидеть хотя&nbsp;бы раз в&nbsp;жизни
+        </h1>
+        <div class="main__divider">
+          <div class="main__divider-line">
+            <img src="images/line.png" alt="Линия">
+          </div>
+          <div class="main__divider-star">
+            <img src="images/star.png" alt="Звезда">
+          </div>
+        </div>
+        <p class="main__text">
+          Необычные рестораны, отели, развлечения и&nbsp;другие уникальные места со&nbsp;всего мира
+        </p>
+        <div class="main__print">
+          <img src="images/print.png" alt="Печать">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="places">
+    <div class="container places__container">
+      <ul class="places__filter">
+        @for (filter of filters; track filter.value) {
+          <li class="places__filter-items">
+            <button class="places__filter-button" type="button"
+                    [class.places__filter-button-active]="selectedCategory() === filter.value"
+                    (click)="selectCategory(filter.value)"
+            >
+              {{ filter.label }}
+            </button>
+          </li>
+        }
+
+      </ul>
+
+      <div class="places__list">
+
+        @for (place of filteredPlaces(); track place.name) {
+          <place-card
+            [place]="place"
+            [opened]="isPlaceOpened(place.name)"
+            (toggle)="togglePlace($event)"
+            (open)="openModal($event)"
+            [favorite]="placesService.isFavorite(place.name)"
+            (favoriteToggle)="placesService.toggleFavorite($event)"
+          />
+        } @empty {
+          <div class="places__empty">
+            <p>Ничего не найдено</p>
+          </div>
+        }
+
+
+      </div>
+    </div>
+  </section>
+</main>
+
+
+@if (selectedCard) {
+  <app-modal
+    [place]="selectedCard"
+    (close)="closeModal()"
+    [favorite]="placesService.isFavorite(selectedCard.name)"
+    (favoriteToggle)="placesService.toggleFavorite($event)"
+  />
+}
+
