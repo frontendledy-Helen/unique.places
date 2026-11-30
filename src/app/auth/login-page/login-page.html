@@ -1,1 +1,72 @@
-<p>login-page works!</p>
+<div class="login">
+  <form class="login__form">
+    <div class="login__header">
+      <h1 class="login__title">Войти в unique.places</h1>
+      <div class="gold-divider">
+        <div class="gold-divider-line">
+          <img src="images/line.png" alt="Линия">
+        </div>
+        <div class="gold-divider-star">
+          <img src="images/star.png" alt="Звезда">
+        </div>
+      </div>
+      <h2 class="login__subtitle">Откройте доступ к уникальным местам со всего мира</h2>
+    </div>
+    <div class="login__fields">
+      <div class="login__field">
+        <label for="email" class="login__label">Введите email</label>
+        <input class="login__input" id="email"
+               placeholder="Введите email" type="email">
+        <!--               [class.form-input_invalid]="loginForm.email().invalid() && loginForm.email().touched()"-->
+        <!--               [formField]="loginForm.email">-->
+
+        <!--        @if (loginForm.email().invalid() && loginForm.email().touched()) {-->
+        <!--          <div class="form-error">-->
+        <!--            @for (error of loginForm.email().errors(); track error) {-->
+        <!--              <span>{{ error.message }}</span>-->
+        <!--            }-->
+        <!--          </div>-->
+        <!--        }-->
+
+      </div>
+
+      <div class="login__field">
+        <label for="password" class="login__label">Введите пароль</label>
+        <input class="login__input" id="password"
+               placeholder="Введите пароль" type="password">
+        <!--               [class.form-input_invalid]="loginForm.password().invalid() && loginForm.password().touched()"-->
+        <!--               [formField]="loginForm.password">-->
+
+        <!--        @if (loginForm.password().invalid() && loginForm.password().touched()) {-->
+        <!--          <div class="form-error">-->
+        <!--            @for (error of loginForm.password().errors(); track error) {-->
+        <!--              <span>{{ error.message }}</span>-->
+        <!--            }-->
+        <!--          </div>-->
+        <!--        }-->
+
+      </div>
+
+      <button class="button login__button">Войти</button>
+      <!--      <button class="button login__button" [disabled]="loginForm().invalid() || loginForm().submitting()">Войти</button>-->
+
+      <!--если какие-то ошибки есть в форме-->
+      <!--      @if (loginForm().errors().length > 0) {-->
+      <!--        <div class="form-error login__common-error">-->
+      <!--          @for (error of loginForm().errors(); track error) {-->
+      <!--            <span>{{ error.message }}</span>-->
+      <!--          }-->
+      <!--        </div>-->
+      <!--      }-->
+    </div>
+  </form>
+
+
+  <div class="login__image">
+    <img src="/images/login-img.png" alt="Изображение отель в скале">
+  </div>
+
+
+</div>
+
+<app-footer />

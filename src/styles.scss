@@ -100,6 +100,17 @@ button {
 }
 
 
+.gold-divider {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.gold-divider-line {
+  margin-right: 7px;
+}
+
+
 
 @media screen and (max-width: 640px) {
   .container {

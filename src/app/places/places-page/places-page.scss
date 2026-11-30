@@ -18,6 +18,7 @@
   line-height: 110%;
   color: #404141;
   margin-top: 135px;
+  margin-bottom: 30px;
 }
 
 .main__text {
@@ -32,17 +33,6 @@
   display: flex;
   flex-direction: column;
   max-width: 850px;
-}
-
-.main__divider {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  margin-top: 30px;
-}
-
-.main__divider-line {
-  margin-right: 7px;
 }
 
 .main__print {

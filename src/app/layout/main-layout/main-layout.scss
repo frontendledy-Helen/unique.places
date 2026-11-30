@@ -1,15 +1,10 @@
 .main-layout {
   min-height: 100vh;
-  box-sizing: border-box;
-  //
-  //&__content {
-  //  padding: 24px;
-  //}
-}
+  display: flex;
+  flex-direction: column;
 
-@media screen and (max-width: 640px) {
-
-    //&__content {
-    //  padding: 12px;
-    //}
+  &__content {
+    flex: 1;
+    min-height: 0;
+  }
 }
