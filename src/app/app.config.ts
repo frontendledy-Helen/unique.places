@@ -16,6 +16,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withInterceptors([authInterceptor])), //обязательно регистрируем созданный authInterceptor
     //сюда передаем строку, которую хотим запровайдить под названием API_URL
-    {provide: API_URL, useValue: 'http://localhost:3001/api'}
+    {provide: API_URL, useValue: 'http://localhost:3000/api'}
   ]
 };

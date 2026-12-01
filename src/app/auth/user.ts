@@ -20,3 +20,9 @@ export type LoginResponse = {
 export type RefreshTokenResponse = {
   accessToken: string;
 }
+
+//тип для формы авторизации
+export type LoginFormModel = {
+  email: string;
+  password: string;
+};
