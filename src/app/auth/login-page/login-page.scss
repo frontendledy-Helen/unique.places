@@ -118,25 +118,44 @@
     &.ng-invalid.ng-dirty,
     &_invalid {
       border-color: #ef4444;
+      background-color: #FFF3F4 !important;
     }
 
   }
 
   .form-error {
-    margin-top: 7px;
+    margin-top: 0;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     color: #F70C1B;
+
+    span {
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      color: #F70C1B;
+    }
   }
 
   &__button {
     width: 100%;
     padding: 15px;
     gap: 2px;
-    background: #DBD5CE;
+    background: #794A0B;
     border-radius: 8px;
     border: none;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 120%;
+    color: #FFFFFF;
+
+    &:disabled {
+      cursor: not-allowed;
+      background: #DBD5CE;
+      color: #EEEEEE;
+    }
   }
 
   &__image {
@@ -152,6 +171,22 @@
     }
   }
 }
+
+.password-wrapper {
+  position: relative;
+
+  .password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+}
+
 
 @media screen and (max-width: 984px) {
   .login {

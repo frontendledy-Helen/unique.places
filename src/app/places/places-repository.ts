@@ -12,7 +12,7 @@ export class PlacesRepository {
 
   //запрос с бэкенда всех мест без обертки { items, total }
   getPlaces(): Observable<Place[]> {
-    //создали описание будущего запроса, тело ответа будет объектом с двумя полями
+    //создали описание будущего запроса, тело ответа будет объектом с двумя полями { items: Place[]; total: number }
     return this.http
       .get<{ items: Place[]; total: number }>(`${this.apiURL}/places`)
       .pipe(map((response) => response.items)); //берем только items: Place[]

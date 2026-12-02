@@ -20,14 +20,43 @@
                [class.login__input_invalid]="loginForm.email().invalid() && loginForm.email().touched()"
                [formField]="loginForm.email">
 
+        @if (loginForm.email().touched()) {
+          <div class="form-error">
+            @for (error of loginForm.email().errors(); track error) {
+              <span>Введите email</span>
+            }
+          </div>
+        }
+
       </div>
 
       <div class="login__field">
         <label for="password" class="login__label">Введите пароль</label>
-        <input class="login__input" id="password"
-               placeholder="Введите пароль" type="password"
-               [class.login__input_invalid]="loginForm.password().invalid() && loginForm.password().touched()"
-               [formField]="loginForm.password">
+        <div class="password-wrapper">
+          <input class="login__input" id="password"
+                 [type]="showPassword() ? 'text' : 'password'"
+                 placeholder="Введите пароль"
+                 [class.login__input_invalid]="loginForm.password().invalid() && loginForm.password().touched()"
+                 [formField]="loginForm.password">
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="showPassword.set(!showPassword())"
+          >
+            @if (showPassword()) {
+              <img src="images/eye-icon.png" alt="Иконка открытого глаза">
+            } @else {
+              <img src="images/eye-icon.png" alt="Иконка открытого глаза">
+            }
+          </button>
+        </div>
+        @if (loginForm.password().touched()) {
+          <div class="form-error">
+            @for (error of loginForm.password().errors(); track error) {
+              <span>Введите пароль</span>
+            }
+          </div>
+        }
       </div>
 
       <!--если какие-то ошибки есть в форме-->
@@ -39,7 +68,7 @@
         </div>
       }
 
-      <button class="button login__button" [disabled]="loginForm().invalid() || loginForm().submitting()">Войти</button>
+      <button class="login__button" [disabled]="loginForm().invalid() || loginForm().submitting()">Войти</button>
 
 
     </div>

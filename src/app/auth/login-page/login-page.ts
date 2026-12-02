@@ -17,6 +17,8 @@ export class LoginPage {
   private readonly router = inject(Router); //для редиректа
   private readonly route = inject(ActivatedRoute); //для считывания инфо из URL
 
+  showPassword = signal(false); //в input показать паспорт
+
   loginModel = signal<LoginFormModel>({
     email: '',
     password: '',
