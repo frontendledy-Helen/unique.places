@@ -1,45 +1,55 @@
-import { effect, Injectable, Service, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, Service, signal } from '@angular/core';
+import { FavoritesRepository } from './favorites-repository';
+import { Place } from './place';
+import { tap } from 'rxjs';
 
 //сервис для сохранения избранного
 @Injectable({ providedIn: 'root' })
 
 export class PlacesService {
 
-  //сохраняем избранное по ключу (favourite-selected) в localStorage
-  private readonly favouriteStorageKey = 'favourite-selected';
+  //избранное
+  private readonly favoritesRepository = inject(FavoritesRepository);
 
-  constructor() {
-    //(signal)
-    effect(() => {
-      localStorage.setItem(this.favouriteStorageKey, JSON.stringify(this.favoriteNames())); //передали в localStorage по ключу сохраненному в this.favouriteStorageKey, объект, который перевели в строку
+  favorites = signal<Place[]>([]); //текущий список избранных мест. Сначала он пустой.
+
+  favoritesCount = computed(() => this.favorites().length); //счет избранных для header.ts
+
+  // запрашивает список и в tap записывает его в сигнал
+  loadFavorites() {
+    return this.favoritesRepository.getFavorites().pipe(
+      tap((places) => this.favorites.set(places)),
+    );
+  }
+
+  //проверяет, есть ли в списке место с таким id. some даёт true, если нашёлся хотя бы один такой элемент.
+  // По этому значению сердечко закрашивается.
+  isFavorite(id: string): boolean {
+    return this.favorites().some((place) => place.id === id);
+  }
+
+  //toggleFavorite получает id от карточки. Если место уже в списке, уходит DELETE.
+  // В tap после успеха это место убирается фильтром.
+  // Если места нет, уходит POST, и пришедшее место вставляется в начало: [place, ...places].
+  toggleFavorite(placeId: string): void {
+    if (this.isFavorite(placeId)) {
+      this.favoritesRepository.removeFavorite(placeId).pipe(
+        tap(() => {
+          this.favorites.update((places) => places.filter((place) => place.id !== placeId));
+        }),
+      ).subscribe({
+        error: (error) => console.error('Ошибка избранного: ', error),
+      });
+      return;
+    }
+
+    this.favoritesRepository.addFavorite(placeId).pipe(
+      tap((place) => {
+        this.favorites.update((places) => [place, ...places]);
+      }),
+    ).subscribe({
+      error: (error) => console.error('Ошибка избранного: ', error),
     });
-  }
-
-  //чтобы header и places-page работали с одним источником - счет избранных
-  readFavorites(): string[] {
-    const saved = localStorage.getItem(this.favouriteStorageKey);
-    if (!saved) {
-      return [];
-    }
-
-    const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) ? parsed : [];
-  }
-
-
-  favoriteNames = signal<string[]>(this.readFavorites()); //храним все добавленные избранные
-
-
-  isFavorite(name: string): boolean {
-    return this.favoriteNames().includes(name);
-  }
-
-  toggleFavorite(name: string): void {
-    if (this.isFavorite(name)) {
-      this.favoriteNames.set(this.favoriteNames().filter((item) => item !== name));
-    } else {
-      this.favoriteNames.set([...this.favoriteNames(), name]);
-    }
   }
 
 }

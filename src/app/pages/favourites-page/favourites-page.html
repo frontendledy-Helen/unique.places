@@ -1,1 +1,66 @@
-<p>favourites works!</p>
+<main>
+  <section class="main">
+    <div class="container">
+
+      <div class="main__description">
+        <h1 class="main__title">
+          Избранные места
+        </h1>
+        <div class="gold-divider">
+          <div class="gold-divider-line">
+            <img src="images/line.png" alt="Линия">
+          </div>
+          <div class="gold-divider-star">
+            <img src="images/star.png" alt="Звезда">
+          </div>
+        </div>
+        <p class="main__text">
+          Места, которые вы&nbsp;хотите сохранить и&nbsp;однажды посетить
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="places">
+    <div class="container places__container">
+
+      <div class="favourites__list">
+        @for (place of placesService.favorites(); track place.id) {
+          <place-card
+            [place]="place"
+            [opened]="isPlaceOpened(place.name)"
+            (toggle)="togglePlace($event)"
+            (open)="openModal($event)"
+            [favorite]="placesService.isFavorite(place.id)"
+            (favoriteToggle)="placesService.toggleFavorite($event)"
+          />
+        } @empty {
+          <div class="places__empty">
+            <div class="places__empty-image">
+              <img src="images/empty-favourites-image.png" alt="Ничего нет">
+            </div>
+            <div class="places__empty-description">
+              <p class="places__empty-description-title">В избранном пока ничего нет</p>
+              <span>Сохраняйте интересные места, чтобы не потерять их</span>
+            </div>
+            <a routerLink="/places" class="places__empty-reload">
+              Найти интересные места
+            </a>
+          </div>
+        }
+      </div>
+
+
+    </div>
+  </section>
+
+  @if (selectedCard) {
+    <app-modal
+      [place]="selectedCard"
+      (close)="closeModal()"
+      [favorite]="placesService.isFavorite(selectedCard.id)"
+      (favoriteToggle)="placesService.toggleFavorite($event)"
+    />
+  }
+
+</main>

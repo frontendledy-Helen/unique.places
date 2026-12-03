@@ -62,6 +62,9 @@ export class AuthStore {
     this.localStorage.removeItem(this.refreshTokenKey);
     this.localStorage.removeItem(this.userKey);
 
+    // очистка избранного
+    this.localStorage.removeItem('favourite-selected');
+
     this.accessToken.set(null);
     this.refreshToken.set(null);
     this.user.set(null);

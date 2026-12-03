@@ -11,7 +11,7 @@
         <div class="card__image_favourites"
              [appTooltip]="favorite() ? 'Удалить из избранного' : 'Добавить в избранное'"
              [class.card__image_favourites-save]="favorite()"
-             (click)="favoriteToggle.emit(place().name)"
+             (click)="favoriteToggle.emit(place().id)"
         >
           <svg width="17" height="14" viewBox="0 0 16 14" xmlns="http://www.w3.org/2000/svg">
             <path

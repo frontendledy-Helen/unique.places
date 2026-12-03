@@ -11,10 +11,13 @@ export class PlacesRepository {
   private readonly http = inject(HttpClient);
 
   //запрос с бэкенда всех мест без обертки { items, total }
-  getPlaces(): Observable<Place[]> {
+  getPlaces(category = '' ): Observable<Place[]> {
+
+    const params = category ? { category } : undefined;
+
     //создали описание будущего запроса, тело ответа будет объектом с двумя полями { items: Place[]; total: number }
     return this.http
-      .get<{ items: Place[]; total: number }>(`${this.apiURL}/places`)
-      .pipe(map((response) => response.items)); //берем только items: Place[]
+      .get<{ items: Place[]; total: number }>(`${this.apiURL}/places`, { params })
+      .pipe(map((response) => response.items ?? [])); //берем только items: Place[]
   }
 }

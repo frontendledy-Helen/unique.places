@@ -1,41 +1,25 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { PlacesService } from '../../places/places.service';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthStore } from '../../auth/auth-store';
 
 @Component({
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
 })
 export class Header {
+  private readonly placesService = inject(PlacesService);
+  private readonly authStore = inject(AuthStore);
+  private readonly router = inject(Router);
 
-  private readonly placesService = inject(PlacesService)
-  //сохраняем избранное по ключу (favourite-selected) в localStorage
-  // private readonly favouriteStorageKey = 'favourite-selected';
-  //
-  // favoriteNames = signal<string[]>(this.readFavorites()); //храним все добавленные избранные
-  //
-   activeFavoritesCount = computed(() => this.placesService.favoriteNames().length); //количество выбранных избранных
-  //
-  // readFavorites(): string[] {
-  //   const saved = localStorage.getItem(this.favouriteStorageKey);
-  //   if (!saved) {
-  //     return [];
-  //   }
-  //
-  //   const parsed = JSON.parse(saved);
-  //   return Array.isArray(parsed) ? parsed : [];
-  // }
-  //
-  // isFavorite(name: string): boolean {
-  //   return this.favoriteNames().includes(name);
-  // }
-  //
-  // toggleFavorite(name: string): void {
-  //   if (this.isFavorite(name)) {
-  //     this.favoriteNames.set(this.favoriteNames().filter((item) => item !== name));
-  //   } else {
-  //     this.favoriteNames.set([...this.favoriteNames(), name]);
-  //   }
-  // }
+  activeFavoritesCount = computed(() => this.placesService.favoritesCount()); //количество выбранных избранных
+
+
+  logout() {
+    this.authStore.logout().subscribe();
+    this.router.navigate(['/login']);
+  }
+
 }

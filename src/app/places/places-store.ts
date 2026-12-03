@@ -13,11 +13,14 @@ export class PlacesStore {
 
 
   //загрузка мест из бэкенд через Observable
-  loadPlaces() {
-    return this.placesRepository.getPlaces().pipe(
-      tap((places: Place[]) => {
+  loadPlaces(category = '') {
+
+    return this.placesRepository.getPlaces(category).pipe(
+      tap((places) => {
         //tap - значит ничего не изменяя
-        this.places.set(places); //положили в сигнал полученные места
+        this.placesError.set(null);
+        this.places.set(places);
+        //this.places.set(places); //положили в сигнал полученные места
       }),
       catchError((error) => {
         this.placesError.set('Попробуйте перезайти в систему или обратитесь в поддрежку'); //поместили ошибку, наш текст в сигнал

@@ -1,14 +1,32 @@
 <header class="hero">
   <div class="container">
+
+
     <section class="header">
       <div class="logo">
         <img src="images/logo.png" alt="Логотип">
       </div>
 
-      <div class="header__favorites">
-        <img src="images/hard.png" alt="Сердце">
+      <nav class="header__nav">
+        <a routerLink="/places" routerLinkActive="header__link_active" class="header__link">
+          Места
+        </a>
+        <a routerLink="/favourites" routerLinkActive="header__link_active" class="header__link">
+          Избранное
+        </a>
+      </nav>
 
-        <div class="header__favorites-account">{{ activeFavoritesCount() }}</div>
+      <div class="header__active">
+        <a routerLink="/favourites" class="header__favorites">
+          <img src="images/hard.png" alt="Сердце">
+
+          <div class="header__favorites-account">{{ activeFavoritesCount() }}</div>
+        </a>
+
+        <div class="header__quit">
+          <a routerLink="/login" class="header__link"><img src="images/exit-icon.png" alt="Стрелка" (click)="logout()"></a>
+          <a routerLink="/login" class="header__link" (click)="logout()">Выйти</a>
+        </div>
       </div>
     </section>
   </div>

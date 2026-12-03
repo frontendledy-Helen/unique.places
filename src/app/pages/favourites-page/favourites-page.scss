@@ -1,0 +1,28 @@
+.main {
+  background-image: url('../../../../public/images/gradient-favourites-images.png');
+  min-height: 273px;
+}
+
+.places__container {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.favourites__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 40px 0 100px;
+}
+
+@media screen and (max-width: 1024px) {
+  .favourites__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .favourites__list {
+    grid-template-columns: 1fr;
+  }
+}

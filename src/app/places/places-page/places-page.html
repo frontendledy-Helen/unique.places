@@ -1,10 +1,10 @@
-
 <main>
   <section class="main">
     <div class="container">
+
       <div class="main__description">
         <h1 class="main__title">
-          Места, которые стоит увидеть хотя&nbsp;бы раз в&nbsp;жизни
+          Места
         </h1>
         <div class="gold-divider">
           <div class="gold-divider-line">
@@ -13,12 +13,6 @@
           <div class="gold-divider-star">
             <img src="images/star.png" alt="Звезда">
           </div>
-        </div>
-        <p class="main__text">
-          Необычные рестораны, отели, развлечения и&nbsp;другие уникальные места со&nbsp;всего мира
-        </p>
-        <div class="main__print">
-          <img src="images/print.png" alt="Печать">
         </div>
       </div>
     </div>
@@ -37,27 +31,70 @@
             </button>
           </li>
         }
-
       </ul>
 
       <div class="places__list">
-
-        @for (place of filteredPlaces(); track place.name) {
-          <place-card
-            [place]="place"
-            [opened]="isPlaceOpened(place.name)"
-            (toggle)="togglePlace($event)"
-            (open)="openModal($event)"
-            [favorite]="placesService.isFavorite(place.name)"
-            (favoriteToggle)="placesService.toggleFavorite($event)"
-          />
-        } @empty {
+        @if (loading()) {
+          <!--загрузка-->
           <div class="places__empty">
-            <p>Ничего не найдено</p>
+            <div class="places__empty-image">
+              <div class="loader">
+                <img src="images/loading-icon.png" alt="Иконка загрузки">
+              </div>
+              <img src="images/loading-places-image.png" alt="Загрузка">
+            </div>
+            <div class="places__empty-description">
+              <p class="places__empty-description-title">Загружаем места...</p>
+              <span>Это займет всего несколько секунд</span>
+            </div>
           </div>
+        } @else if (placesError()) {
+          <!--если есть ошибка выводим её -->
+          <div class="places__empty">
+            <div class="places__empty-image">
+              <img src="images/error-places-image.png" alt="Нет связи с сервером">
+            </div>
+            <div class="places__empty-description">
+              <p class="places__empty-description-title">Не удалось загрузить места</p>
+              <span>Что-то пошло не так. Попробуйте загрузить данные ещё раз</span>
+            </div>
+            <button class="places__empty-reload" (click)="loadPlaces()">
+              <img src="images/reload-icon.png" alt="Перезагрузка">
+              Попробовать снова
+            </button>
+          </div>
+        } @else if (filteredPlaces().length === 0) {
+          <div class="places__empty">
+            <div class="places__empty-image">
+              <img src="images/not-found-places-image.png" alt="Ничего не найдено">
+            </div>
+            <div class="places__empty-description">
+              <p class="places__empty-description-title">Ничего не найдено</p>
+              <span>В этой категории пока нет уникальных мест</span>
+            </div>
+          </div>
+        } @else {
+          @for (place of filteredPlaces(); track place.name) {
+            <place-card
+              [place]="place"
+              [opened]="isPlaceOpened(place.name)"
+              (toggle)="togglePlace($event)"
+              (open)="openModal($event)"
+              [favorite]="placesService.isFavorite(place.id)"
+              (favoriteToggle)="placesService.toggleFavorite($event)"
+            />
+          } @empty {
+            <div class="places__empty">
+              <div class="places__empty-image">
+                <img src="images/empty-places-image.png" alt="Ничего нет">
+              </div>
+              <div class="places__empty-description">
+                <p class="places__empty-description-title">Здесь пока ничего нет</p>
+                <span>Мы добавим уникальные места позже</span>
+              </div>
+            </div>
+          }
         }
-
-
       </div>
     </div>
   </section>
@@ -68,7 +105,7 @@
   <app-modal
     [place]="selectedCard"
     (close)="closeModal()"
-    [favorite]="placesService.isFavorite(selectedCard.name)"
+    [favorite]="placesService.isFavorite(selectedCard.id)"
     (favoriteToggle)="placesService.toggleFavorite($event)"
   />
 }
