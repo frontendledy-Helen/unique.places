@@ -1,7 +1,7 @@
 import { computed, effect, inject, Injectable, Service, signal } from '@angular/core';
 import { FavoritesRepository } from './favorites-repository';
 import { Place } from './place';
-import { tap } from 'rxjs';
+import { catchError, finalize, tap, throwError } from 'rxjs';
 
 //сервис для сохранения избранного
 @Injectable({ providedIn: 'root' })
@@ -12,13 +12,24 @@ export class PlacesService {
   private readonly favoritesRepository = inject(FavoritesRepository);
 
   favorites = signal<Place[]>([]); //текущий список избранных мест. Сначала он пустой.
+  favoritesError = signal<string | null>(null); //Сигнал для текста ошибки. string | null значит: внутри либо строка, либо null. Сразу записан null, то есть в момент создания сервиса ошибки нет
+  loading = signal(false); //Сигнал «идёт загрузка». false значит, что запрос ещё не начался
 
   favoritesCount = computed(() => this.favorites().length); //счет избранных для header.ts
 
-  // запрашивает список и в tap записывает его в сигнал
+  // метод запрашивает избранное и по ходу запроса меняет три сигнала: идёт ли загрузка, какая ошибка и какой список показывать.
   loadFavorites() {
+    this.loading.set(true); //Перед запросом включаем загрузку. set записывает новое значение в сигнал, шаблон перерисовывается и показывает лоадер.
     return this.favoritesRepository.getFavorites().pipe(
-      tap((places) => this.favorites.set(places)),
+      tap((places) => {
+        this.favoritesError.set(null);
+        this.favorites.set(places);
+      }),
+      catchError((error) => {
+        this.favoritesError.set('Не удалось загрузить избранное');
+        return throwError(() => error);
+      }),
+      finalize(() => this.loading.set(false)), //finalize выполняется в конце в любом случае: и после успеха, и после ошибки. Здесь он выключает загрузку. Поэтому loading.set(false) не нужно писать дважды, в next и в error.
     );
   }
 

@@ -17,7 +17,8 @@
         <label for="email" class="login__label">Введите Email</label>
         <input class="login__input" id="email"
                placeholder="Введите Email" type="email"
-               [class.login__input_invalid]="loginForm.email().invalid() && loginForm.email().touched()"
+               [class.login__input_invalid]="loginForm.email().invalid() && loginForm.email().touched()
+               || loginForm().errors().length > 0"
                [formField]="loginForm.email">
 
         @if (loginForm.email().touched()) {
@@ -36,7 +37,8 @@
           <input class="login__input" id="password"
                  [type]="showPassword() ? 'text' : 'password'"
                  placeholder="Введите пароль"
-                 [class.login__input_invalid]="loginForm.password().invalid() && loginForm.password().touched()"
+                 [class.login__input_invalid]="loginForm.password().invalid() && loginForm.password().touched()
+                 || loginForm().errors().length > 0"
                  [formField]="loginForm.password">
           <button
             type="button"

@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, HostListener, inject, input, output } from '@angular/core';
 import { TooltipDirective } from '../shared/ui/tooltip';
 import { Place } from '../places/place';
 import { CategoryNamePipe } from '../shared/category-name.pipe';
@@ -22,6 +22,11 @@ export class Modal {
   favoriteToggle = output<string>();
 
   close = output<void>();
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.closeModal();
+  }
 
   closeModal() {
     this.close.emit();

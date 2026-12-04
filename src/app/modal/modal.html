@@ -1,6 +1,6 @@
 <!--модальное окно-->
-<div class="place-modal">
-  <div class="modal">
+<div class="place-modal" (click)="closeModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
     <button class="modal__close" type="button"
     (click)="closeModal()"
     >

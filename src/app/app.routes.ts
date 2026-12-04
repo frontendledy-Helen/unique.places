@@ -26,14 +26,15 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/favourites-page/favourites-page').then((m) => m.FavouritesPage),
       },
+      { //Wildcard-маршрут, который подходит для URL, не обработанных предыдущими маршрутами
+        //это "ловушка" для несуществующих маршрутов. Angular проверяет маршруты по порядку, и если ни один не подошёл — срабатывает **.
+        path: '**',
+        loadComponent: () =>
+          import('./pages/not-found-page/not-found-page').then((m) => m.NotFoundPage), //ленивая загрузка компонента - откроется страничка 404
+      },
     ],
   },
 
-  { //Wildcard-маршрут, который подходит для URL, не обработанных предыдущими маршрутами
-    //это "ловушка" для несуществующих маршрутов. Angular проверяет маршруты по порядку, и если ни один не подошёл — срабатывает **.
-    path: '**',
-    loadComponent: () =>
-      import('./pages/not-found-page/not-found-page').then((m) => m.NotFoundPage), //ленивая загрузка компонента - откроется страничка 404
-  },
+
 
 ];

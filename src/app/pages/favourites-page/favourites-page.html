@@ -25,28 +25,59 @@
     <div class="container places__container">
 
       <div class="favourites__list">
-        @for (place of placesService.favorites(); track place.id) {
-          <place-card
-            [place]="place"
-            [opened]="isPlaceOpened(place.name)"
-            (toggle)="togglePlace($event)"
-            (open)="openModal($event)"
-            [favorite]="placesService.isFavorite(place.id)"
-            (favoriteToggle)="placesService.toggleFavorite($event)"
-          />
-        } @empty {
+        @if (loading()) {
+          <!--загрузка-->
           <div class="places__empty">
             <div class="places__empty-image">
-              <img src="images/empty-favourites-image.png" alt="Ничего нет">
+              <div class="loader">
+                <img src="images/loading-icon.png" alt="Иконка загрузки">
+              </div>
+              <img src="images/loading-places-image.png" alt="Загрузка">
             </div>
             <div class="places__empty-description">
-              <p class="places__empty-description-title">В избранном пока ничего нет</p>
-              <span>Сохраняйте интересные места, чтобы не потерять их</span>
+              <p class="places__empty-description-title">Загружаем места...</p>
+              <span>Это займет всего несколько секунд</span>
             </div>
-            <a routerLink="/places" class="places__empty-reload">
-              Найти интересные места
-            </a>
           </div>
+        } @else if (favoritesError()) {
+          <!--если есть ошибка выводим её -->
+          <div class="places__empty">
+            <div class="places__empty-image">
+              <img src="images/error-places-image.png" alt="Нет связи с сервером">
+            </div>
+            <div class="places__empty-description">
+              <p class="places__empty-description-title">Не удалось загрузить места</p>
+              <span>Что-то пошло не так. Попробуйте загрузить данные ещё раз</span>
+            </div>
+            <button class="places__empty-reload" (click)="loadFavorites()">
+              <img src="images/reload-icon.png" alt="Перезагрузка">
+              Попробовать снова
+            </button>
+          </div>
+        } @else {
+          @for (place of placesService.favorites(); track place.id) {
+            <place-card
+              [place]="place"
+              [opened]="isPlaceOpened(place.name)"
+              (toggle)="togglePlace($event)"
+              (open)="openModal($event)"
+              [favorite]="placesService.isFavorite(place.id)"
+              (favoriteToggle)="placesService.toggleFavorite($event)"
+            />
+          } @empty {
+            <div class="places__empty">
+              <div class="places__empty-image">
+                <img src="images/empty-favourites-image.png" alt="Ничего нет">
+              </div>
+              <div class="places__empty-description">
+                <p class="places__empty-description-title">В избранном пока ничего нет</p>
+                <span>Сохраняйте интересные места, чтобы не потерять их</span>
+              </div>
+              <a routerLink="/places" class="places__empty-reload">
+                Найти интересные места
+              </a>
+            </div>
+          }
         }
       </div>
 

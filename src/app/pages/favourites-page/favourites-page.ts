@@ -14,11 +14,20 @@ import { RouterLink } from '@angular/router';
 export class FavouritesPage implements OnInit {
   placesService = inject(PlacesService);
   openedPlaceNames = signal<string[]>([]);
+  loading = this.placesService.loading;
+  favoritesError = this.placesService.favoritesError;
 
   selectedCard: Place | null = null; //место для окна. null значит, что окно закрыто
 
   ngOnInit() {
     // запрашиваем избранное
+    this.placesService.loadFavorites().subscribe({
+      error: (error) => console.error('Ошибка избранного: ', error),
+    });
+    this.loadFavorites();
+  }
+
+  loadFavorites() {
     this.placesService.loadFavorites().subscribe({
       error: (error) => console.error('Ошибка избранного: ', error),
     });
