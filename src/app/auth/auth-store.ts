@@ -1,6 +1,6 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { LocalStorage } from '../shared/local-storage';
-import { map, Observable, of, tap, throwError } from 'rxjs';
+import { finalize, map, Observable, of, tap, throwError } from 'rxjs';
 import { LoginResponse, RefreshTokenResponse, User } from './user';
 import { AuthRepository } from './auth-repository';
 
@@ -50,10 +50,13 @@ export class AuthStore {
     const refreshToken = this.refreshToken(); //сюда получили refreshToken с бекенда
 
     //очистка localStorage и сигналов
-    this.clearSession();
+   // this.clearSession(); - перенос в конец метода
 
     //если есть refreshToken то отправим запрос на бэкенд или если нет refreshToken получим undefined - который через of превратили в Observable
-    return refreshToken ? this.authRepository.logout(refreshToken) : of(undefined); //сделали выход из системы, очистили refreshToken
+    return (refreshToken ? this.authRepository.logout(refreshToken) : of(undefined)).pipe(
+      //finalize выполнится и при успехе, и при ошибке — сессия очистится в любом случае, но после того как запрос уже отправился
+      finalize(() => this.clearSession()), //сделали выход из системы, очистили refreshToken
+    );
   }
 
   //очистка localStorage и сигналов когда это надо
@@ -61,9 +64,6 @@ export class AuthStore {
     this.localStorage.removeItem(this.accessTokenKey);
     this.localStorage.removeItem(this.refreshTokenKey);
     this.localStorage.removeItem(this.userKey);
-
-    // очистка избранного
-    this.localStorage.removeItem('favourite-selected');
 
     this.accessToken.set(null);
     this.refreshToken.set(null);

@@ -51,7 +51,8 @@ export class PlacesPage implements OnInit {
       .subscribe(() => this.loading.set(false)); //Запускает всю цепочку
 
     //подписка на загрузку избранного
-    this.placesService.loadFavorites().subscribe({
+    this.placesService.loadFavorites()
+      .subscribe({
       error: (error) => console.error('Ошибка избранного: ', error),
     });
   }

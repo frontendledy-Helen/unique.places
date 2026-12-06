@@ -21,9 +21,9 @@ export class AuthRepository {
   //здесь мы настроили чтобы интерцептор не применялся - настройка в auth-interceptor.ts
   //При выходе из приложения SKIP_AUTH гарантирует, что к запросу не прилепится старый/невалидный токен, который мог остаться в localStorage.
   logout(refreshToken: string): Observable<void> {
-    return this.http.post<void>(`${this.apiURL}/auth/logout`, { refreshToken }, {
-      context: new HttpContext().set(SKIP_AUTH, true),
-    });
+    return this.http.post<void>(`${this.apiURL}/auth/logout`, { refreshToken }
+      //{context: new HttpContext().set(SKIP_AUTH, true)} //Запрос /auth/logout должен уходить с access-токеном (бэкенд требует auth), а не с SKIP_AUTH
+    );
   }
 
 //метод обновляет access token с помощью refresh token

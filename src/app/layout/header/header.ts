@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { PlacesService } from '../../places/places.service';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthStore } from '../../auth/auth-store';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -16,10 +17,13 @@ export class Header {
 
   activeFavoritesCount = computed(() => this.placesService.favoritesCount()); //количество выбранных избранных
 
-
+  //finalize(() => ...) — это колбэк, который RxJS вызывает только когда Observable завершился (получил ответ от сервера, или ошибку). Он не выполняется при подписке.
   logout() {
-    this.authStore.logout().subscribe();
-    this.router.navigate(['/login']);
+    this.authStore
+      .logout()
+      .pipe(
+        finalize(() => this.router.navigate(['/login'])), // выполнится ПОСЛЕ ответа сервера
+      )
+      .subscribe();
   }
-
 }

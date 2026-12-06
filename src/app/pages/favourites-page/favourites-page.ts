@@ -21,9 +21,6 @@ export class FavouritesPage implements OnInit {
 
   ngOnInit() {
     // запрашиваем избранное
-    this.placesService.loadFavorites().subscribe({
-      error: (error) => console.error('Ошибка избранного: ', error),
-    });
     this.loadFavorites();
   }
 

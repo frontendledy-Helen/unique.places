@@ -24,7 +24,7 @@
         @if (loginForm.email().touched()) {
           <div class="form-error">
             @for (error of loginForm.email().errors(); track error) {
-              <span>Введите email</span>
+              <span>{{ error.message }}</span>
             }
           </div>
         }
@@ -55,7 +55,7 @@
         @if (loginForm.password().touched()) {
           <div class="form-error">
             @for (error of loginForm.password().errors(); track error) {
-              <span>Введите пароль</span>
+              <span>{{ error.message }}</span>
             }
           </div>
         }
